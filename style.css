@@ -1,28 +1,27 @@
 /* ============================================================
-   Minimal monochrome: off-white paper, near-black ink, one
-   small warm-brown accent for dates, bullets, and hovers.
-   Ghibli feeling kept through restraint, not loud color.
+   Black-and-white: black text on white (white on black in dark
+   mode), with blue hyperlinks as the only color.
    ============================================================ */
 :root {
-  --bg: #f8f8f3;          /* soft off-white              */
+  --bg: #ffffff;          /* white                       */
   --bg-soft: #ffffff;     /* cards                       */
-  --fg: #20241f;          /* softened ink                */
-  --muted: #6f756f;       /* soft gray                   */
-  --accent: #20241f;      /* ink links                   */
-  --accent-warm: #8b2e3c; /* maroon accent               */
-  --rule: #d8ddd4;
+  --fg: #000000;          /* black text                  */
+  --muted: #000000;       /* secondary text, also black  */
+  --link: #0645ad;        /* blue links                  */
+  --accent-warm: #000000; /* dates, bullets, badges      */
+  --rule: #d0d0d0;
   --max: 760px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1a1c1a;        /* near-black                  */
-    --bg-soft: #232624;   /* cards                       */
-    --fg: #eceee9;        /* off-white ink               */
-    --muted: #9a9f99;     /* soft gray                   */
-    --accent: #eceee9;    /* light links                 */
-    --accent-warm: #d98792; /* soft maroon for dark bg   */
-    --rule: #353833;
+    --bg: #000000;        /* black                       */
+    --bg-soft: #111111;   /* cards                       */
+    --fg: #ffffff;        /* white text                  */
+    --muted: #ffffff;     /* secondary text, also white  */
+    --link: #6ea8ff;      /* light blue links            */
+    --accent-warm: #ffffff;
+    --rule: #333333;
   }
 }
 
@@ -52,14 +51,13 @@ main {
 }
 
 a {
-  color: var(--fg);
+  color: var(--link);
   text-decoration: none;
-  border-bottom: 1px dotted var(--muted);
+  border-bottom: 1px dotted var(--link);
   transition: border-color 0.18s ease, color 0.18s ease;
 }
 a:hover {
-  color: var(--accent-warm);
-  border-bottom-color: var(--accent-warm);
+  border-bottom-style: solid;
 }
 
 /* ---------- intro ---------- */
@@ -221,6 +219,7 @@ section h2::before {
 }
 .pub-tag-c { color: var(--accent-warm); }
 .pub-tag-pp { color: var(--muted); }
+.pub-tag-w { color: var(--fg); }
 .pub-legend {
   margin: 0 0 1.25rem;
   font-size: 0.82rem;
